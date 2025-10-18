@@ -1,0 +1,68 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gemeente-rag
+
+# Ollama Configuration (Local LLM)
+ollama:
+  url: ${OLLAMA_URL:http://localhost:11434}
+  model:
+    embedding: nomic-embed-text
+    chat: llama3.1:8b
+  temperature: 0.2
+  max-tokens: 1000
+
+qdrant:
+  host: ${QDRANT_HOST:localhost}
+  port: ${QDRANT_PORT:6333}
+  collection: gemeente_docs
+  vector-size: 768  # nomic-embed-text dimension
+
+crawler:
+  user-agent: "GemeenteRAG/1.0 (Java Spring Boot)"
+  timeout: 20000
+  max-depth: 3
+  respect-robots: true
+  min-text-length: 500
+  keywords:
+    - raadsinformatie
+    - raadsvergadering
+    - besluit
+    - verordening
+    - beleids
+    - nota
+    - bekendmaking
+    - omgevingsvergunning
+    - subsidie
+    - parkeren
+    - tarief
+    - afval
+    - APV
+    - commissie
+    - agenda
+    - verslag
+    - stukken
+    - college
+    - b&w
+    - woon
+    - sociaal
+    - jeugd
+
+chunking:
+  size-tokens: 600
+  overlap-tokens: 60
+  min-chunk-size: 100
+
+retrieval:
+  default-k: 6
+  score-threshold: 0.2
+  relevance-threshold: 0.55
+
+logging:
+  level:
+    nl.gemeente.rag: INFO
+    org.springframework.web: INFO
+
+
